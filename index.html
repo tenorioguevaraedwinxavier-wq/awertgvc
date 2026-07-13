@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿La falta de oración es pecado? · Neon</title>
+  <!-- Fuentes modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0b0f;
+      font-family: 'Inter', sans-serif;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #e0e0f0;
+      line-height: 1.6;
+    }
+
+    .neon-card {
+      max-width: 880px;
+      width: 100%;
+      background: rgba(12, 12, 20, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 2.8rem 2.5rem;
+      border-radius: 2.5rem;
+      border: 1px solid rgba(0, 255, 255, 0.25);
+      box-shadow: 
+        0 0 15px rgba(0, 255, 255, 0.2),
+        0 0 40px rgba(0, 255, 255, 0.05),
+        inset 0 0 30px rgba(0, 255, 255, 0.02);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .neon-card:hover {
+      box-shadow: 
+        0 0 25px rgba(0, 255, 255, 0.3),
+        0 0 70px rgba(0, 255, 255, 0.08),
+        inset 0 0 30px rgba(0, 255, 255, 0.04);
+    }
+
+    /* textos neón */
+    .neon-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #c1f7ff, #7ae9ff, #2ad4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 12px rgba(0, 200, 255, 0.5);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .neon-sub {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #b0f0ff;
+      text-shadow: 0 0 10px #00b7ff55, 0 0 30px #0088ff33;
+      margin-bottom: 1.8rem;
+      border-left: 3px solid #00e0ff;
+      padding-left: 1rem;
+      background: linear-gradient(90deg, #d0f4ff20, transparent);
+    }
+
+    .verse-box {
+      background: rgba(0, 200, 255, 0.04);
+      border-left: 5px solid #0ef;
+      padding: 1rem 1.6rem;
+      border-radius: 1rem 0 0 1rem;
+      margin: 1.8rem 0 2.2rem 0;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 0 18px #00ddff15;
+    }
+
+    .verse-box p {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #d6faff;
+      text-shadow: 0 0 6px #00ddff80;
+      letter-spacing: 0.3px;
+    }
+
+    .verse-box small {
+      display: block;
+      font-size: 1rem;
+      font-weight: 400;
+      color: #9acbd9;
+      margin-top: 0.2rem;
+      text-shadow: 0 0 4px #0088ff33;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin: 2.2rem 0 0.8rem 0;
+      color: #b7f0ff;
+      text-shadow: 0 0 10px #00ccff55, 0 0 30px #0077ff22;
+      border-bottom: 1px dashed #2ad4ff60;
+      padding-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 1.8rem 0 0.6rem 0;
+      color: #c6f4ff;
+      text-shadow: 0 0 8px #00b7ff44;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .highlight-neon {
+      color: #b3f0ff;
+      font-weight: 500;
+      text-shadow: 0 0 6px #00ddff55;
+    }
+
+    .bible-ref {
+      display: inline-block;
+      background: #0a2a2f;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #a5e8ff;
+      border: 1px solid #2ad4ff60;
+      box-shadow: 0 0 12px #00a6ff20;
+      margin: 0.2rem 0 0.4rem 0;
+      letter-spacing: 0.2px;
+    }
+
+    ul, .list-neon {
+      list-style: none;
+      padding-left: 0.5rem;
+    }
+
+    .list-neon li {
+      padding: 0.5rem 0 0.5rem 1.8rem;
+      position: relative;
+      border-bottom: 1px solid #1a3a4020;
+    }
+
+    .list-neon li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #0ef;
+      text-shadow: 0 0 10px #0ef;
+      font-size: 1.2rem;
+    }
+
+    .badge-neon {
+      display: inline-block;
+      background: #0e2a30;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #a0e4ff;
+      border: 1px solid #2ad4ff70;
+      box-shadow: 0 0 12px #00a6ff20;
+      letter-spacing: 0.3px;
+      margin-right: 0.4rem;
+    }
+
+    .reflexion-block {
+      background: rgba(0, 200, 255, 0.03);
+      border-radius: 1.8rem;
+      padding: 1.8rem 2rem;
+      margin: 2.2rem 0 1.8rem 0;
+      border: 1px solid #00ccff30;
+      box-shadow: 0 0 30px #00aaff08;
+      backdrop-filter: blur(2px);
+    }
+
+    .reflexion-block p {
+      font-size: 1.05rem;
+      color: #d6ecf5;
+    }
+
+    .signature {
+      margin-top: 2.8rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #2ad4ff40;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      font-weight: 400;
+      color: #b0dae6;
+    }
+
+    .signature strong {
+      font-size: 1.2rem;
+      color: #cef4ff;
+      text-shadow: 0 0 10px #00a6ff44;
+    }
+
+    .signature .role {
+      font-size: 0.95rem;
+      background: #0e2a30;
+      padding: 0.2rem 1.2rem;
+      border-radius: 30px;
+      border: 1px solid #2ad4ff50;
+      display: inline-block;
+      margin-top: 0.2rem;
+    }
+
+    .hashtag {
+      font-weight: 500;
+      color: #84d0e0;
+      letter-spacing: 0.3px;
+      word-spacing: 4px;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .hashtag span {
+      background: #142a30;
+      padding: 0.1rem 0.6rem;
+      border-radius: 20px;
+      border: 1px solid #00ccff30;
+    }
+
+    /* pequeños ajustes */
+    .emoji-big {
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .separator-dot {
+      color: #2ad4ff60;
+      margin: 0 0.3rem;
+    }
+
+    @media (max-width: 600px) {
+      .neon-card {
+        padding: 1.8rem 1.2rem;
+      }
+      .neon-title {
+        font-size: 2rem;
+      }
+      .verse-box p {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="neon-card">
+
+    <!-- TEMA principal -->
+    <div class="neon-title">
+      <span>🙏</span> TEMA: ¿La falta de oración es pecado? <span>🙇‍♂️</span>
+    </div>
+    <div class="neon-sub">
+      <span style="font-size: 1.6rem;">“</span>Orad sin cesar.<span style="font-size: 1.6rem;">”</span>
+    </div>
+    <div class="verse-box">
+      <p>📖 1 Tesalonicenses 5:17</p>
+    </div>
+
+    <!-- Introducción -->
+    <h2>🌿 Introducción</h2>
+    <p style="margin-bottom: 0.6rem;">Muchos creyentes se preguntan: ¿Es pecado dejar de orar? La Biblia no presenta la oración como una opción para el cristiano, sino como una necesidad espiritual y un mandato divino. Así como un hijo necesita comunicarse con su padre, el creyente necesita vivir en comunión con Dios mediante la oración.</p>
+    <p>La oración no es un ritual para ganar el favor de Dios, sino el medio que Él estableció para cultivar nuestra relación con Él, expresar dependencia, adoración, gratitud, confesión y presentar nuestras necesidades.</p>
+
+    <!-- ¿Por qué la falta de oración es pecado? -->
+    <h2>🙇‍♂️ ¿Por qué la falta de oración es pecado?</h2>
+
+    <h3>1. Porque Dios manda que oremos</h3>
+    <p>La oración es un mandato, no una sugerencia.</p>
+    <div style="margin: 0.3rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">"Orad sin cesar."</span>
+      <span class="bible-ref" style="margin-left: 0.3rem;">📖 1 Tesalonicenses 5:17</span>
+    </div>
+    <div style="margin: 0.3rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">"Perseverad en la oración, velando en ella con acción de gracias."</span>
+      <span class="bible-ref" style="margin-left: 0.3rem;">📖 Colosenses 4:2</span>
+    </div>
+    <p style="margin-top: 0.4rem;">Cuando ignoramos deliberadamente un mandato de Dios, estamos desobedeciendo. Toda desobediencia es pecado.</p>
+
+    <h3>2. Porque revela independencia de Dios</h3>
+    <p>La oración reconoce que dependemos completamente del Señor. Jesús dijo:</p>
+    <div style="margin: 0.3rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">"Separados de mí nada podéis hacer."</span>
+      <span class="bible-ref" style="margin-left: 0.3rem;">📖 Juan 15:5</span>
+    </div>
+    <p>Cuando dejamos de orar, fácilmente actuamos como si pudiéramos vivir con nuestras propias fuerzas. La autosuficiencia es una expresión de orgullo, y Dios llama a su pueblo a humillarse delante de Él.</p>
+    <div style="margin: 0.5rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">"Dios resiste a los soberbios, y da gracia a los humildes."</span>
+      <span class="bible-ref" style="margin-left: 0.3rem;">📖 Santiago 4:6</span>
+    </div>
+
+    <h3>3. Porque descuidamos un privilegio que Cristo compró</h3>
+    <p>Gracias al sacrificio de Cristo tenemos libre acceso al Padre.</p>
+    <div style="margin: 0.3rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">"Acerquémonos, pues, confiadamente al trono de la gracia."</span>
+      <span class="bible-ref" style="margin-left: 0.3rem;">📖 Hebreos 4:16</span>
+    </div>
+    <p>No orar es despreciar el privilegio que Jesús abrió mediante su muerte y resurrección.</p>
+
+    <h3>4. Porque la Biblia llama pecado dejar de hacer el bien</h3>
+    <p>El profeta Samuel dijo algo sorprendente:</p>
+    <div style="margin: 0.3rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">"Así que, lejos sea de mí que peque yo contra Jehová cesando de rogar por vosotros."</span>
+      <span class="bible-ref" style="margin-left: 0.3rem;">📖 1 Samuel 12:23</span>
+    </div>
+    <p>Samuel entendía que dejar de interceder por el pueblo era pecar contra Dios. Además, Santiago enseña un principio general:</p>
+    <div style="margin: 0.3rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">"Y al que sabe hacer lo bueno, y no lo hace, le es pecado."</span>
+      <span class="bible-ref" style="margin-left: 0.3rem;">📖 Santiago 4:17</span>
+    </div>
+    <p>Si sabemos que debemos orar y voluntariamente lo descuidamos, estamos incurriendo en un pecado de omisión.</p>
+
+    <!-- ¿Por qué es tan necesaria la oración? -->
+    <h2>🙇‍♂️ ¿Por qué es tan necesaria la oración? 🙇‍♂️</h2>
+
+    <h3>🙏 Nos acerca a Dios</h3>
+    <p>La oración fortalece nuestra comunión con el Señor y alimenta nuestra vida espiritual.</p>
+    <div style="margin: 0.1rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">Jeremías 29:12-13</span>
+    </div>
+
+    <h3>🛡️ Nos ayuda a vencer la tentación</h3>
+    <p>Jesús enseñó:</p>
+    <div style="margin: 0.3rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">"Velad y orad, para que no entréis en tentación."</span>
+      <span class="bible-ref" style="margin-left: 0.3rem;">📖 Mateo 26:41</span>
+    </div>
+    <p>La oración no elimina las pruebas, pero fortalece al creyente para permanecer firme.</p>
+
+    <h3>❤️ Produce paz en medio de las dificultades</h3>
+    <div style="margin: 0.3rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">"Por nada estéis afanosos... sean conocidas vuestras peticiones delante de Dios... y la paz de Dios guardará vuestros corazones."</span>
+      <span class="bible-ref" style="margin-left: 0.3rem;">📖 Filipenses 4:6-7</span>
+    </div>
+
+    <h3>🔥 Nos conforma a la voluntad de Dios</h3>
+    <p>La oración no existe principalmente para cambiar a Dios, sino para transformar nuestro corazón conforme a Su voluntad. Jesús mismo oró:</p>
+    <div style="margin: 0.3rem 0 0.8rem 0.5rem;">
+      <span class="bible-ref">"No se haga mi voluntad, sino la tuya."</span>
+      <span class="bible-ref" style="margin-left: 0.3rem;">📖 Lucas 22:42</span>
+    </div>
+
+    <!-- ¿Qué ocurre cuando dejamos de orar? -->
+    <h2>🙇‍♂️ ¿Qué ocurre cuando dejamos de orar? ⚠️</h2>
+    <ul class="list-neon">
+      <li>El corazón comienza a enfriarse espiritualmente.</li>
+      <li>La tentación encuentra menos resistencia.</li>
+      <li>Se debilita la comunión con Dios.</li>
+      <li>Aumenta la confianza en nuestras propias fuerzas.</li>
+      <li>La sensibilidad a la voz de Dios disminuye.</li>
+    </ul>
+    <p style="margin-top: 0.8rem;">No porque Dios se aleje de nosotros, sino porque nosotros dejamos de acercarnos a Él.</p>
+
+    <!-- Reflexión -->
+    <div class="reflexion-block">
+      <h2 style="border-bottom: none; margin-top: 0;">✨ Reflexión</h2>
+      <p>La oración no es una carga religiosa; es el privilegio de un hijo que conversa con su Padre celestial.</p>
+      <p style="margin-top: 0.8rem;">No oramos para informar a Dios de lo que necesita saber, porque Él conoce todas las cosas (Mateo 6:8). Oramos porque Él desea una relación viva con nosotros, formar nuestro carácter y hacernos depender de Su gracia.</p>
+      <p style="margin-top: 0.8rem;">Cuando la oración desaparece de nuestra vida, no solo perdemos un hábito espiritual; estamos dejando de obedecer a Dios y de disfrutar la comunión para la cual fuimos creados.</p>
+      <p style="margin-top: 1rem;">Que cada día podamos responder al llamado del Señor:</p>
+      <div style="margin: 0.5rem 0 0.2rem 0;">
+        <span class="bible-ref" style="font-size: 1.1rem;">"Perseverad en la oración."</span>
+        <span class="bible-ref" style="margin-left: 0.3rem;">📖 Colosenses 4:2</span>
+      </div>
+      <p style="margin-top: 0.8rem; font-weight: 500; color: #d0f0fa;">Dios no busca oraciones perfectas; busca corazones que se acerquen a Él con fe, humildad y perseverancia.</p>
+      <div style="margin-top: 0.8rem; font-size: 0.95rem;">📌</div>
+    </div>
+
+    <!-- Hashtags -->
+    <div class="hashtag">
+      <span>#Oración</span> <span>#VidaCristiana</span> <span>#DisciplinaEspiritual</span> <span>#ora</span>
+    </div>
+
+    <!-- Firma -->
+    <div class="signature">
+      <div><strong>✍🏿👨🏿‍✈️ Pastor Romel Tenorio M.</strong></div>
+      <div class="role">🫶🏿 Líder del Ministerio Cristiano Internacional Policías 🚔 de Jesucristo Rey 🫂👑</div>
+    </div>
+
+  </div>
+</body>
+</html>
